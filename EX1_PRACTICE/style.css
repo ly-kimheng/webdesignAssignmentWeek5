@@ -1,0 +1,94 @@
+body{
+    margin: 0;
+    background-color: rgb(33, 92, 255);
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+.container{
+    padding: 10px;
+    background-color: white;
+  
+
+}
+.header{
+    display: flex;
+    justify-content: flex-end;
+}
+.caption{
+    padding-left: 10px;
+}
+.p3{
+    font-size: x-small;
+    color: rgb(82, 82, 239);
+}
+.profile-image img{
+    border-radius: 50%;
+    object-fit: cover;
+    margin-top: 10px;
+}
+.reaction-total{
+    display: flex;
+    padding: 5px;
+    font-size: small;
+}
+.newFeed-items{
+    display: flex;
+}
+.like,.comment,.share{
+    flex-grow: 1;
+    cursor: pointer;
+}
+.comment-section{
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+}
+.profile-image1 img{
+    border-radius: 50%;
+    object-fit: cover;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+.photo-container{
+    
+    flex-grow: 1;
+    
+}
+.More{
+    align-self: flex-start;
+    font-weight: bold;
+}
+.post-date{
+    font-size:small;
+    
+}
+.photo{
+    display: flex;
+    justify-content: center;
+    width: 300px;
+    height: 450px;
+ 
+}
+
+.profile-name{
+    font-size: large;
+    padding-bottom: 5px;
+    font-weight: bold;
+    color: rgb(58, 119, 249);
+}
+.profile-contain{
+    padding-left: 10px;
+    margin-top: 20px;
+    flex-grow: 1;
+
+}
+.header{
+    padding: 30px;
+    display: flex;
+    
+}

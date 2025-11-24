@@ -1,0 +1,158 @@
+.dashboard-container {
+            display: grid;
+            gap: 20px;
+            background-color: #f0f4f8; /* Light blue/gray background */
+            padding: 20px;
+            border-radius: 1rem;
+            min-height: 800px;
+            
+            /* Desktop Layout (3 Columns) */
+            grid-template-columns: 200px 1fr 250px; /* Sidebar | Main Content | Profile/Reminders */
+            grid-template-areas: 
+                "sidebar main profile";
+        }
+
+        .sidebar, .main-content, .profile-section {
+            padding: 1rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+        }
+
+        .main-content {
+            grid-area: main;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-section {
+            grid-area: profile;
+        }
+
+        /* Sidebar content styling */
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar li {
+            padding: 0.5rem 0;
+            color: #4b5563;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar li.active {
+            color: #1e3a8a;
+            font-weight: 600;
+            background-color: #eff6ff;
+            padding: 0.5rem;
+            margin: 0 -0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        /* Welcome Card Styling (Main Content) */
+        .welcome-card {
+            background-color: #fff1f2; /* Light red/pink */
+            border-left: 5px solid #ef4444; /* Red stripe */
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .welcome-text h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ef4444;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Main Content Grid for Results and Chart */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .results-card, .chart-card {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: none;
+            border: 1px solid #e5e7eb;
+        }
+        
+        /* Course Card Styling */
+        .course-card {
+            background-color: #eff6ff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        /* Responsive Dashboard Queries */
+        
+        /* Tablet/Small Desktop Layout (max-width 1024px) */
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                /* Change to 2 columns: Sidebar | Main+Profile */
+                grid-template-columns: 150px 1fr;
+                /* Sidebar on left, Main content area spans two rows */
+                grid-template-areas: 
+                    "sidebar main"
+                    "sidebar profile";
+            }
+            .main-content {
+                /* Main content becomes one column */
+                grid-area: main;
+            }
+            .profile-section {
+                /* Profile moves below main content, spanning 2 columns (only one column defined on mobile) */
+                grid-area: profile;
+                /* On tablet, place profile in the second column, below main */
+                grid-column: 2;
+                margin-top: -20px; /* Overlap/adjust spacing if needed */
+            }
+        }
+
+        /* Mobile Layout (max-width 768px) */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                /* Single column stacked layout */
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "sidebar"
+                    "profile"
+                    "main";
+            }
+            .main-grid {
+                /* Stack results and chart vertically on mobile */
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                /* Adjust sidebar styling for mobile */
+                height: auto;
+                padding: 1rem;
+            }
+            .sidebar ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+            .sidebar li {
+                padding: 0.5rem;
+                margin: 0 0.5rem;
+                flex: 1 1 100px; /* Allow items to wrap */
+                justify-content: center;
+                text-align: center;
+            }
+            .sidebar li span {
+                display: block;
+            }
+        }

@@ -1,0 +1,102 @@
+html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow: auto; /* Allow scrolling if content is very tall */
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f7f7f7; /* Light grey background */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Aligns content to the top */
+            padding: 20px;
+        }
+
+        /* 2. Card Container (Main CSS Grid) 
+           Sets up the 5-column, 2-row structure and provides gaps. */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* 5 equal columns */
+            grid-template-rows: repeat(2, 1fr);    /* 2 equal rows */
+            background-color: transparent; 
+            width: 100%;
+            max-width: 1200px; /* Max width for desktop viewing */
+            height: auto; 
+            gap: 20px;
+        }
+
+        /* 3. Individual Card Styling (Nested Flexbox) 
+           Makes each card a vertical stack. */
+        .card {
+            background-color: #ffffff; 
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* Soft shadow */
+            padding: 16px;
+            display: flex; 
+            flex-direction: column; /* Stack content vertically */
+            min-height: 300px; /* Minimum height for consistency */
+        }
+        
+        /* Card Span Rule for Card 1 and Card 6 */
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        /* 4. Screen/Image Container 
+           The crucial part for button alignment: flex-grow: 1 makes this element 
+           take up all remaining vertical space, pushing content below it to the bottom. */
+        .screen-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: 10px;
+            flex-grow: 1; /* Key: Takes up available vertical space */
+        }
+
+        .screen {
+            background-color: #d1d5db; /* Light grey placeholder */
+            color: #6b7280;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            min-height: 100px; 
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Title and Description */
+        .card-title {
+            padding-top: 10px;
+            padding-bottom: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .card p {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 15px;
+        }
+
+        /* Action Button */
+        .button {
+            padding: 8px 16px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            align-self: flex-start; /* Aligns button to the left */
+        }
+
+        .button:hover {
+            background-color: #2563eb;
+        }
